@@ -29,6 +29,7 @@ export type UserMinAggregateOutputType = {
   name: string | null
   email: string | null
   phone: string | null
+  bio: string | null
   password: string | null
   role: $Enums.Role | null
 }
@@ -38,6 +39,7 @@ export type UserMaxAggregateOutputType = {
   name: string | null
   email: string | null
   phone: string | null
+  bio: string | null
   password: string | null
   role: $Enums.Role | null
 }
@@ -47,6 +49,7 @@ export type UserCountAggregateOutputType = {
   name: number
   email: number
   phone: number
+  bio: number
   password: number
   role: number
   _all: number
@@ -58,6 +61,7 @@ export type UserMinAggregateInputType = {
   name?: true
   email?: true
   phone?: true
+  bio?: true
   password?: true
   role?: true
 }
@@ -67,6 +71,7 @@ export type UserMaxAggregateInputType = {
   name?: true
   email?: true
   phone?: true
+  bio?: true
   password?: true
   role?: true
 }
@@ -76,6 +81,7 @@ export type UserCountAggregateInputType = {
   name?: true
   email?: true
   phone?: true
+  bio?: true
   password?: true
   role?: true
   _all?: true
@@ -158,6 +164,7 @@ export type UserGroupByOutputType = {
   name: string
   email: string
   phone: string | null
+  bio: string | null
   password: string
   role: $Enums.Role
   _count: UserCountAggregateOutputType | null
@@ -188,6 +195,7 @@ export type UserWhereInput = {
   name?: Prisma.StringFilter<"User"> | string
   email?: Prisma.StringFilter<"User"> | string
   phone?: Prisma.StringNullableFilter<"User"> | string | null
+  bio?: Prisma.StringNullableFilter<"User"> | string | null
   password?: Prisma.StringFilter<"User"> | string
   role?: Prisma.EnumRoleFilter<"User"> | $Enums.Role
   rides?: Prisma.RideListRelationFilter
@@ -200,6 +208,7 @@ export type UserOrderByWithRelationInput = {
   name?: Prisma.SortOrder
   email?: Prisma.SortOrder
   phone?: Prisma.SortOrderInput | Prisma.SortOrder
+  bio?: Prisma.SortOrderInput | Prisma.SortOrder
   password?: Prisma.SortOrder
   role?: Prisma.SortOrder
   rides?: Prisma.RideOrderByRelationAggregateInput
@@ -215,6 +224,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
   name?: Prisma.StringFilter<"User"> | string
   phone?: Prisma.StringNullableFilter<"User"> | string | null
+  bio?: Prisma.StringNullableFilter<"User"> | string | null
   password?: Prisma.StringFilter<"User"> | string
   role?: Prisma.EnumRoleFilter<"User"> | $Enums.Role
   rides?: Prisma.RideListRelationFilter
@@ -227,6 +237,7 @@ export type UserOrderByWithAggregationInput = {
   name?: Prisma.SortOrder
   email?: Prisma.SortOrder
   phone?: Prisma.SortOrderInput | Prisma.SortOrder
+  bio?: Prisma.SortOrderInput | Prisma.SortOrder
   password?: Prisma.SortOrder
   role?: Prisma.SortOrder
   _count?: Prisma.UserCountOrderByAggregateInput
@@ -242,6 +253,7 @@ export type UserScalarWhereWithAggregatesInput = {
   name?: Prisma.StringWithAggregatesFilter<"User"> | string
   email?: Prisma.StringWithAggregatesFilter<"User"> | string
   phone?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  bio?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   password?: Prisma.StringWithAggregatesFilter<"User"> | string
   role?: Prisma.EnumRoleWithAggregatesFilter<"User"> | $Enums.Role
 }
@@ -251,6 +263,7 @@ export type UserCreateInput = {
   name: string
   email: string
   phone?: string | null
+  bio?: string | null
   password: string
   role?: $Enums.Role
   rides?: Prisma.RideCreateNestedManyWithoutDriverInput
@@ -263,6 +276,7 @@ export type UserUncheckedCreateInput = {
   name: string
   email: string
   phone?: string | null
+  bio?: string | null
   password: string
   role?: $Enums.Role
   rides?: Prisma.RideUncheckedCreateNestedManyWithoutDriverInput
@@ -275,6 +289,7 @@ export type UserUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   rides?: Prisma.RideUpdateManyWithoutDriverNestedInput
@@ -287,6 +302,7 @@ export type UserUncheckedUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   rides?: Prisma.RideUncheckedUpdateManyWithoutDriverNestedInput
@@ -299,6 +315,7 @@ export type UserCreateManyInput = {
   name: string
   email: string
   phone?: string | null
+  bio?: string | null
   password: string
   role?: $Enums.Role
 }
@@ -308,6 +325,7 @@ export type UserUpdateManyMutationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
 }
@@ -317,6 +335,7 @@ export type UserUncheckedUpdateManyInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
 }
@@ -326,6 +345,7 @@ export type UserCountOrderByAggregateInput = {
   name?: Prisma.SortOrder
   email?: Prisma.SortOrder
   phone?: Prisma.SortOrder
+  bio?: Prisma.SortOrder
   password?: Prisma.SortOrder
   role?: Prisma.SortOrder
 }
@@ -335,6 +355,7 @@ export type UserMaxOrderByAggregateInput = {
   name?: Prisma.SortOrder
   email?: Prisma.SortOrder
   phone?: Prisma.SortOrder
+  bio?: Prisma.SortOrder
   password?: Prisma.SortOrder
   role?: Prisma.SortOrder
 }
@@ -344,6 +365,7 @@ export type UserMinOrderByAggregateInput = {
   name?: Prisma.SortOrder
   email?: Prisma.SortOrder
   phone?: Prisma.SortOrder
+  bio?: Prisma.SortOrder
   password?: Prisma.SortOrder
   role?: Prisma.SortOrder
 }
@@ -412,6 +434,7 @@ export type UserCreateWithoutRidesInput = {
   name: string
   email: string
   phone?: string | null
+  bio?: string | null
   password: string
   role?: $Enums.Role
   bookings?: Prisma.BookingCreateNestedManyWithoutPassengerInput
@@ -423,6 +446,7 @@ export type UserUncheckedCreateWithoutRidesInput = {
   name: string
   email: string
   phone?: string | null
+  bio?: string | null
   password: string
   role?: $Enums.Role
   bookings?: Prisma.BookingUncheckedCreateNestedManyWithoutPassengerInput
@@ -450,6 +474,7 @@ export type UserUpdateWithoutRidesInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   bookings?: Prisma.BookingUpdateManyWithoutPassengerNestedInput
@@ -461,6 +486,7 @@ export type UserUncheckedUpdateWithoutRidesInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   bookings?: Prisma.BookingUncheckedUpdateManyWithoutPassengerNestedInput
@@ -472,6 +498,7 @@ export type UserCreateWithoutBookingsInput = {
   name: string
   email: string
   phone?: string | null
+  bio?: string | null
   password: string
   role?: $Enums.Role
   rides?: Prisma.RideCreateNestedManyWithoutDriverInput
@@ -483,6 +510,7 @@ export type UserUncheckedCreateWithoutBookingsInput = {
   name: string
   email: string
   phone?: string | null
+  bio?: string | null
   password: string
   role?: $Enums.Role
   rides?: Prisma.RideUncheckedCreateNestedManyWithoutDriverInput
@@ -510,6 +538,7 @@ export type UserUpdateWithoutBookingsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   rides?: Prisma.RideUpdateManyWithoutDriverNestedInput
@@ -521,6 +550,7 @@ export type UserUncheckedUpdateWithoutBookingsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   rides?: Prisma.RideUncheckedUpdateManyWithoutDriverNestedInput
@@ -532,6 +562,7 @@ export type UserCreateWithoutReviewsInput = {
   name: string
   email: string
   phone?: string | null
+  bio?: string | null
   password: string
   role?: $Enums.Role
   rides?: Prisma.RideCreateNestedManyWithoutDriverInput
@@ -543,6 +574,7 @@ export type UserUncheckedCreateWithoutReviewsInput = {
   name: string
   email: string
   phone?: string | null
+  bio?: string | null
   password: string
   role?: $Enums.Role
   rides?: Prisma.RideUncheckedCreateNestedManyWithoutDriverInput
@@ -570,6 +602,7 @@ export type UserUpdateWithoutReviewsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   rides?: Prisma.RideUpdateManyWithoutDriverNestedInput
@@ -581,6 +614,7 @@ export type UserUncheckedUpdateWithoutReviewsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   rides?: Prisma.RideUncheckedUpdateManyWithoutDriverNestedInput
@@ -641,6 +675,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   name?: boolean
   email?: boolean
   phone?: boolean
+  bio?: boolean
   password?: boolean
   role?: boolean
   rides?: boolean | Prisma.User$ridesArgs<ExtArgs>
@@ -654,6 +689,7 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   name?: boolean
   email?: boolean
   phone?: boolean
+  bio?: boolean
   password?: boolean
   role?: boolean
 }, ExtArgs["result"]["user"]>
@@ -663,6 +699,7 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   name?: boolean
   email?: boolean
   phone?: boolean
+  bio?: boolean
   password?: boolean
   role?: boolean
 }, ExtArgs["result"]["user"]>
@@ -672,11 +709,12 @@ export type UserSelectScalar = {
   name?: boolean
   email?: boolean
   phone?: boolean
+  bio?: boolean
   password?: boolean
   role?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "email" | "phone" | "password" | "role", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "email" | "phone" | "bio" | "password" | "role", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   rides?: boolean | Prisma.User$ridesArgs<ExtArgs>
   bookings?: boolean | Prisma.User$bookingsArgs<ExtArgs>
@@ -698,6 +736,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     name: string
     email: string
     phone: string | null
+    bio: string | null
     password: string
     role: $Enums.Role
   }, ExtArgs["result"]["user"]>
@@ -1130,6 +1169,7 @@ export interface UserFieldRefs {
   readonly name: Prisma.FieldRef<"User", 'String'>
   readonly email: Prisma.FieldRef<"User", 'String'>
   readonly phone: Prisma.FieldRef<"User", 'String'>
+  readonly bio: Prisma.FieldRef<"User", 'String'>
   readonly password: Prisma.FieldRef<"User", 'String'>
   readonly role: Prisma.FieldRef<"User", 'Role'>
 }

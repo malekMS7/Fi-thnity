@@ -1,7 +1,7 @@
 import { Router } from 'express'
 import { requireAuth, requireRole, type AuthenticatedRequest } from '../middleware/auth.js'
-import { register, login } from '../services/auth.service.js'
-import { listRides, getRide, createRide, listMyRides, getReviews } from '../services/rides.service.js'
+import { register, login, updateProfile } from '../services/auth.service.js'
+import { listRides, getRide, createRide, listMyRides, cancelRide, getReviews, createReview } from '../services/rides.service.js'
 import { createBooking, listMyBookings, cancelBooking } from '../services/bookings.service.js'
 import type { RideFilters } from '../types/index.js'
 
@@ -23,6 +23,15 @@ router.post('/auth/login', async (req, res) => {
     res.json(result)
   } catch (e) {
     res.status(401).json({ error: (e as Error).message })
+  }
+})
+
+router.patch('/auth/me', requireAuth, async (req: AuthenticatedRequest, res) => {
+  try {
+    const user = await updateProfile(req.user!.id, req.body)
+    res.json(user)
+  } catch (e) {
+    res.status(400).json({ error: (e as Error).message })
   }
 })
 
@@ -100,6 +109,29 @@ router.delete('/bookings/:id', requireAuth, async (req: AuthenticatedRequest, re
   try {
     await cancelBooking(String(req.params.id), req.user!.id)
     res.status(204).end()
+  } catch (e) {
+    res.status(400).json({ error: (e as Error).message })
+  }
+})
+
+router.delete('/rides/:id', requireAuth, async (req: AuthenticatedRequest, res) => {
+  try {
+    const deleted = await cancelRide(String(req.params.id), req.user!.id)
+    if (!deleted) return res.status(404).json({ error: 'Trajet introuvable.' })
+    res.status(204).end()
+  } catch (e) {
+    if ((e as Error).message === 'FORBIDDEN') {
+      return res.status(403).json({ error: 'Vous ne pouvez supprimer que vos propres trajets.' })
+    }
+    res.status(400).json({ error: (e as Error).message })
+  }
+})
+
+router.post('/reviews', requireAuth, async (req: AuthenticatedRequest, res) => {
+  try {
+    const { driverId, authorName, rating, comment } = req.body
+    const review = await createReview(driverId, authorName, Number(rating), comment ?? '')
+    res.status(201).json(review)
   } catch (e) {
     res.status(400).json({ error: (e as Error).message })
   }

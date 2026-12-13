@@ -282,7 +282,7 @@ export type BookingScalarWhereWithAggregatesInput = {
 
 export type BookingCreateInput = {
   id?: string
-  seats: number
+  seats?: number
   status?: $Enums.BookingStatus
   createdAt?: Date | string
   ride: Prisma.RideCreateNestedOneWithoutBookingsInput
@@ -293,7 +293,7 @@ export type BookingUncheckedCreateInput = {
   id?: string
   rideId: string
   passengerId: string
-  seats: number
+  seats?: number
   status?: $Enums.BookingStatus
   createdAt?: Date | string
 }
@@ -320,7 +320,7 @@ export type BookingCreateManyInput = {
   id?: string
   rideId: string
   passengerId: string
-  seats: number
+  seats?: number
   status?: $Enums.BookingStatus
   createdAt?: Date | string
 }
@@ -485,7 +485,7 @@ export type DateTimeFieldUpdateOperationsInput = {
 
 export type BookingCreateWithoutPassengerInput = {
   id?: string
-  seats: number
+  seats?: number
   status?: $Enums.BookingStatus
   createdAt?: Date | string
   ride: Prisma.RideCreateNestedOneWithoutBookingsInput
@@ -494,7 +494,7 @@ export type BookingCreateWithoutPassengerInput = {
 export type BookingUncheckedCreateWithoutPassengerInput = {
   id?: string
   rideId: string
-  seats: number
+  seats?: number
   status?: $Enums.BookingStatus
   createdAt?: Date | string
 }
@@ -539,7 +539,7 @@ export type BookingScalarWhereInput = {
 
 export type BookingCreateWithoutRideInput = {
   id?: string
-  seats: number
+  seats?: number
   status?: $Enums.BookingStatus
   createdAt?: Date | string
   passenger: Prisma.UserCreateNestedOneWithoutBookingsInput
@@ -548,7 +548,7 @@ export type BookingCreateWithoutRideInput = {
 export type BookingUncheckedCreateWithoutRideInput = {
   id?: string
   passengerId: string
-  seats: number
+  seats?: number
   status?: $Enums.BookingStatus
   createdAt?: Date | string
 }
@@ -582,7 +582,7 @@ export type BookingUpdateManyWithWhereWithoutRideInput = {
 export type BookingCreateManyPassengerInput = {
   id?: string
   rideId: string
-  seats: number
+  seats?: number
   status?: $Enums.BookingStatus
   createdAt?: Date | string
 }
@@ -614,7 +614,7 @@ export type BookingUncheckedUpdateManyWithoutPassengerInput = {
 export type BookingCreateManyRideInput = {
   id?: string
   passengerId: string
-  seats: number
+  seats?: number
   status?: $Enums.BookingStatus
   createdAt?: Date | string
 }

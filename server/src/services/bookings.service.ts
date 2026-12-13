@@ -3,29 +3,43 @@ import type { Booking, BookingStatus, BookingWithRide } from '../types/index.js'
 import { isPast } from '../utils/format.js'
 import { enrich } from './rides.service.js'
 
+async function countBookedSeats(rideId: string): Promise<number> {
+  const agg = await prisma.booking.aggregate({
+    where: { rideId, status: 'CONFIRMED' },
+    _sum: { seats: true },
+  })
+  return agg._sum.seats ?? 0
+}
+
 export async function createBooking(rideId: string, user: { id: string }, seats: number): Promise<Booking> {
+  const nbSeats = Number(seats)
+  if (!Number.isInteger(nbSeats) || nbSeats < 1) {
+    throw new Error('Nombre de places invalide.')
+  }
+
   const stored = await prisma.ride.findUnique({ where: { id: rideId } })
   if (!stored) throw new Error('Trajet introuvable.')
 
   const ride = await enrich(stored, {
     driver: await prisma.user.findUnique({ where: { id: stored.driverId }, select: { name: true } }),
     reviews: await prisma.review.findMany({ where: { driverId: stored.driverId }, select: { rating: true } }),
-    booked: await prisma.booking.count({ where: { rideId, status: 'CONFIRMED' } }),
+    booked: await countBookedSeats(rideId),
   })
 
   if (ride.driverId === user.id) throw new Error('Tu ne peux pas réserver ton propre trajet.')
   if (isPast(ride.date, ride.time)) throw new Error('Ce trajet est déjà passé.')
-  if (seats < 1 || seats > ride.seatsLeft) throw new Error(`Il ne reste que ${ride.seatsLeft} place(s).`)
-  const already = await prisma.booking.findUnique({
-    where: { rideId_passengerId: { rideId, passengerId: user.id } },
+  if (nbSeats > ride.seatsLeft) throw new Error(`Il ne reste que ${ride.seatsLeft} place(s).`)
+
+  const already = await prisma.booking.findFirst({
+    where: { rideId, passengerId: user.id },
   })
   if (already && already.status === 'CONFIRMED') throw new Error('Tu as déjà réservé ce trajet.')
 
-  // Une réservation annulée existe encore en base (contrainte unique rideId + passengerId) :
-  // on la réactive au lieu d'en créer une seconde.
+  // Si une réservation annulée existe déjà pour ce couple trajet/passager, on la réactive.
   const booking = already
-    ? await prisma.booking.update({ where: { id: already.id }, data: { seats, status: 'CONFIRMED' } })
-    : await prisma.booking.create({ data: { rideId, passengerId: user.id, seats, status: 'CONFIRMED' } })
+    ? await prisma.booking.update({ where: { id: already.id }, data: { seats: nbSeats, status: 'CONFIRMED' } })
+    : await prisma.booking.create({ data: { rideId, passengerId: user.id, seats: nbSeats, status: 'CONFIRMED' } })
+
   return {
     id: booking.id,
     rideId: booking.rideId,
@@ -45,7 +59,7 @@ export async function listMyBookings(userId: string): Promise<BookingWithRide[]>
     const ride = await enrich(stored, {
       driver: await prisma.user.findUnique({ where: { id: stored.driverId }, select: { name: true } }),
       reviews: await prisma.review.findMany({ where: { driverId: stored.driverId }, select: { rating: true } }),
-      booked: await prisma.booking.count({ where: { rideId: b.rideId, status: 'CONFIRMED' } }),
+      booked: await countBookedSeats(b.rideId),
     })
     result.push({
       id: b.id,

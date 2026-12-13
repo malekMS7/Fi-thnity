@@ -10,6 +10,17 @@ export interface RegisterInput {
   role: Role;
 }
 
+
+export interface UpdateProfileInput {
+  name?: string;
+  email?: string;
+  phone?: string;
+  role?: Role;
+  bio?: string;
+  [key: string]: unknown;
+}
+
+
 const toUser = (u: { id: string; name: string; email: string; phone?: string; role: Role }): User => ({
   id: u.id, name: u.name, email: u.email, phone: u.phone, role: u.role,
 });
@@ -27,5 +38,10 @@ export class AuthService {
   async login(email: string, password: string): Promise<{ token: string; user: User }> {
     const { token, user } = await this.api.auth.login(email, password);
     return { token, user: toUser(user) };
+  
+  }
+
+  async updateProfile(_userId: string, input: UpdateProfileInput): Promise<User> {
+  return await this.api.auth.updateProfile(input);
   }
 }

@@ -2,6 +2,14 @@ import { prisma } from '../prisma.js'
 import type { Ride, RideFilters, NewRideInput, Review } from '../types/index.js'
 import { isPast, todayISO } from '../utils/format.js'
 
+async function countBookedSeats(rideId: string): Promise<number> {
+  const agg = await prisma.booking.aggregate({
+    where: { rideId, status: 'CONFIRMED' },
+    _sum: { seats: true },
+  })
+  return agg._sum.seats ?? 0
+}
+
 /** Complète un trajet stocké avec le conducteur, sa note et les places restantes. */
 export async function enrich(
   ride: { id: string; driverId: string; from: string; to: string; date: string; time: string; seats: number; price: number; meetingPoint: string; options: string[] },
@@ -15,7 +23,7 @@ export async function enrich(
     driverName: db.driver?.name ?? 'Conducteur',
     driverRating: avg === null ? null : Math.round(avg * 10) / 10,
     driverReviews: db.reviews.length,
-    seatsLeft: ride.seats - db.booked,
+    seatsLeft: Math.max(0, ride.seats - db.booked),
   }
 }
 
@@ -26,7 +34,7 @@ export async function listRides(f: RideFilters = {}): Promise<Ride[]> {
     const [driver, reviews, booked] = await Promise.all([
       prisma.user.findUnique({ where: { id: r.driverId }, select: { name: true } }),
       prisma.review.findMany({ where: { driverId: r.driverId }, select: { rating: true } }),
-      prisma.booking.count({ where: { rideId: r.id, status: 'CONFIRMED' } }),
+      countBookedSeats(r.id),
     ])
     const enriched = await enrich(r, { driver, reviews, booked })
     if (isPast(enriched.date, enriched.time)) continue
@@ -48,7 +56,7 @@ export async function getRide(id: string): Promise<Ride | null> {
   const [driver, reviews, booked] = await Promise.all([
     prisma.user.findUnique({ where: { id: r.driverId }, select: { name: true } }),
     prisma.review.findMany({ where: { driverId: r.driverId }, select: { rating: true } }),
-    prisma.booking.count({ where: { rideId: r.id, status: 'CONFIRMED' } }),
+    countBookedSeats(r.id),
   ])
   return enrich(r, { driver, reviews, booked })
 }
@@ -81,10 +89,37 @@ export async function listMyRides(userId: string): Promise<Ride[]> {
     const [driver, reviews, booked] = await Promise.all([
       prisma.user.findUnique({ where: { id: r.driverId }, select: { name: true } }),
       prisma.review.findMany({ where: { driverId: r.driverId }, select: { rating: true } }),
-      prisma.booking.count({ where: { rideId: r.id, status: 'CONFIRMED' } }),
+      countBookedSeats(r.id),
     ])
     result.push(await enrich(r, { driver, reviews, booked }))
   }
   result.sort((a, b) => `${a.date}${a.time}`.localeCompare(`${b.date}${b.time}`))
   return result
+}
+
+export async function cancelRide(rideId: string, userId: string): Promise<boolean> {
+  const ride = await prisma.ride.findUnique({ where: { id: rideId } })
+  if (!ride) return false
+  if (ride.driverId !== userId) {
+    throw new Error('FORBIDDEN')
+  }
+
+  // Supprime d'abord les réservations liées pour éviter une erreur de clé étrangère
+  await prisma.$transaction([
+    prisma.booking.deleteMany({ where: { rideId } }),
+    prisma.ride.delete({ where: { id: rideId } }),
+  ])
+
+  return true
+}
+
+export async function createReview(
+  driverId: string,
+  authorName: string,
+  rating: number,
+  comment = '',
+): Promise<Review> {
+  return prisma.review.create({
+    data: { driverId, authorName, rating, comment },
+  })
 }
