@@ -220,7 +220,7 @@ server/                         API Express 5 + Prisma 7
 
 ## 7. L'équipe
 
-Ce projet est réalisé en binôme par **Mohamed Laabidi** et **Maled Slema**, étudiants à **SUP'COM** (Université de Carthage), dans le cadre du cours de Développement Web (Objectif 4).
+Ce projet est réalisé en binôme par **Mohamed Laabidi** et **Maled Slema**, étudiants à **SUP'COM** (Université de Carthage), dans le cadre du cours de Développement Web.
 
 Nous avons conçu et développé l'ensemble des fonctionnalités front-end et back-end de manière collaborative :
 
